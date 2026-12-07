@@ -80,6 +80,7 @@ async function boot() {
     n: SETTINGS.QUESTIONS_PER_QUIZ, k: SETTINGS.CORRECT_TO_UNLOCK, toast,
     beforeOpen: () => { hidePrompt(); setControlsEnabled(false); },
     afterClose: () => setControlsEnabled(!isQuizOpen() && !anyPanelOpen()),
+    setJoystick: (side) => { save.settings.joystick = side; persist(); applyJoystickSide(side); },
   });
   refreshAll();
   $('loading').classList.add('hidden');
@@ -1009,7 +1010,7 @@ function checkPrompts() {
   if (!prompt && walked > 3 && walked < 4 && !rooms.some((r) => roomState(r.id).unlocked)) setTip(t('goToDoor'));
 }
 
-const PANELS = ['race-pick', 'shop', 'album', 'daily', 'settings', 'credits', 'progress', 'about', 'support', 'news', 'guide', 'name-ask', 'a11y-intro', 'a11y-help', 'a11y-goto'];
+const PANELS = ['race-pick', 'shop', 'album', 'daily', 'settings', 'credits', 'progress', 'about', 'support', 'news', 'guide', 'name-ask', 'hand-ask', 'a11y-intro', 'a11y-help', 'a11y-goto'];
 let a11yMode = null;
 const anyPanelOpen = () => PANELS.some((id) => !$(id).classList.contains('hidden'));
 

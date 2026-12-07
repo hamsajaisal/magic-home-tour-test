@@ -288,7 +288,10 @@ body.touch #tip { bottom: auto; top: 104px; }
   background-size: 34px 34px;
 }
 /* the About page opens over the start screen too, and Credits over About */
-#about, #news, #a11y-intro, #a11y-help, #a11y-goto, #guide, #name-ask { z-index: 55; }
+#about, #news, #a11y-intro, #a11y-help, #a11y-goto, #guide, #name-ask, #hand-ask { z-index: 55; }
+.hand-row .big-btn { min-width: 9em; font-size: 1.2rem; }
+.rotate-tip { background: #fff1d6; border-radius: 14px; padding: 8px 12px; line-height: 1.5; }
+@media (orientation: landscape) { .rotate-tip { display: none; } }
 #guide-list h3 { margin: 18px 0 6px; padding: 6px 12px; border-radius: 12px; background: #fff1d6; color: var(--orange-dark); font-size: 1.1rem; }
 #guide-list h3:first-child { margin-top: 4px; }
 #guide-list ul { margin: 0; padding-left: 22px; }
@@ -324,3 +327,14 @@ body.touch #tip { bottom: auto; top: 104px; }
 .race-pick-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
 .support-qr { display: block; width: 200px; height: auto; margin: 6px auto 2px; border-radius: 12px; }
 .support-qr-note { text-align: center; margin-top: 2px !important; }
+/* phones held sideways: a short screen, so the question card is more compact and all four answers fit */
+@media (orientation: landscape) and (max-height: 500px) {
+  .quiz-card { padding: 8px 14px 10px; border-width: 3px; }
+  .quiz-card .q-text { font-size: 1.05rem; margin: 4px 0 6px; line-height: 1.35; }
+  .opt { font-size: 1rem; min-height: 40px; padding: 5px 10px; border-width: 2px; }
+  .opt .letter { width: 26px; height: 26px; }
+  #slate-btn { padding: 5px 10px; font-size: .95rem; margin: 0 0 6px; }
+  #slate-tip { display: none; }
+  .options { gap: 6px; }
+  .quiz-card .dots { margin: 2px 0; }
+}

@@ -218,6 +218,9 @@
         <button class="soft-btn small" data-joy="left" data-i18n="joyLeft"></button>
         <button class="soft-btn small" data-joy="right" data-i18n="joyRight"></button>
       </div>
+      <div class="row touch-only full-row hidden"><span data-i18n="fullScreenRow"></span>
+        <button class="soft-btn small" id="set-full" data-i18n="fullScreen"></button>
+      </div>
       <div class="row"><span data-i18n="medium"></span>
         <button class="soft-btn small" data-lang="ml">മലയാളം</button>
         <button class="soft-btn small" data-lang="en">English</button>
@@ -312,6 +315,20 @@
         <button class="big-btn" id="name-save" data-i18n="nameSave"></button>
         <button class="soft-btn" id="name-later" data-i18n="nameLater"></button>
       </div>
+    </div>
+  </div>
+
+  <div id="hand-ask" class="overlay hidden">
+    <div class="modal-card center">
+      <h2 data-i18n="handTitle"></h2>
+      <p data-i18n="handText"></p>
+      <div class="btn-row hand-row">
+        <button class="big-btn" data-hand="left" data-i18n="handLeft"></button>
+        <button class="big-btn" data-hand="right" data-i18n="handRight"></button>
+      </div>
+      <p class="small-note" data-i18n="handLater"></p>
+      <p class="rotate-tip" id="rotate-tip" data-i18n="rotateTip"></p>
+      <button class="soft-btn hidden" id="hand-full" data-i18n="fullScreen"></button>
     </div>
   </div>
 

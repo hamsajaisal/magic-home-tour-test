@@ -81,11 +81,46 @@ function closeNameAsk(keep) {
   next?.();
 }
 
-// First play: ask for the name, then show the guide, each only once. Calls done() afterwards.
+// ---------- phones: which thumb walks, and a tip to turn the phone sideways ----------
+const isPhone = () => document.body.classList.contains('touch') || matchMedia('(pointer: coarse)').matches;
+// full screen + landscape works on Android browsers; iPhones cannot do it, so the button stays hidden there
+export const canFullScreen = () => !!(document.documentElement.requestFullscreen && screen.orientation?.lock);
+
+export async function toggleFullScreen() {
+  try {
+    if (document.fullscreenElement) { await document.exitFullscreen(); return; }
+    await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    await screen.orientation.lock('landscape').catch(() => {});
+  } catch (e) { /* the browser said no; nothing to do */ }
+}
+
+let afterHand = null;
+function openHandAsk(next) {
+  afterHand = next || null;
+  opts.beforeOpen?.();
+  $('hand-full').classList.toggle('hidden', !canFullScreen());
+  $('hand-ask').classList.remove('hidden');
+}
+
+function chooseHand(side) {
+  play('click');
+  opts.setJoystick?.(side);
+  save.stats.handAsked = true;
+  persist();
+  $('hand-ask').classList.add('hidden');
+  opts.afterClose?.();
+  const next = afterHand;
+  afterHand = null;
+  next?.();
+}
+
+// First play: ask for the name, on phones which hand walks, then show the guide, each only once.
+// Calls done() afterwards.
 export function firstTimeSteps(done) {
   const guide = () => (save.stats.guideSeen ? done() : openGuide(done));
-  if (!save.stats.nameAsked) openNameAsk(guide);
-  else guide();
+  const hand = () => (!save.stats.handAsked && isPhone() && !save.settings.a11y ? openHandAsk(guide) : guide());
+  if (!save.stats.nameAsked) openNameAsk(hand);
+  else hand();
 }
 
 // opts: { n, k, beforeOpen, afterClose, toast }
@@ -95,6 +130,11 @@ export function initGuide(o) {
   $('guide-btn').addEventListener('click', open);
   $('settings-guide').addEventListener('click', open);
   $('guide-ok').addEventListener('click', closeGuide);
+  document.querySelectorAll('[data-hand]').forEach((b) => b.addEventListener('click', () => chooseHand(b.dataset.hand)));
+  $('hand-full').addEventListener('click', () => { play('click'); toggleFullScreen(); });
+  // Settings: full screen, only where the phone allows it
+  if (canFullScreen()) document.querySelector('.full-row').classList.remove('hidden');
+  $('set-full').addEventListener('click', () => { play('click'); toggleFullScreen(); });
   $('name-save').addEventListener('click', () => closeNameAsk(true));
   $('name-later').addEventListener('click', () => closeNameAsk(false));
   $('name-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); closeNameAsk(true); } });

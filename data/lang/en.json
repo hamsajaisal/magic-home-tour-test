@@ -426,6 +426,7 @@
       "p": [
         "On a phone: drag the round joystick at the bottom with your thumb. You can move it to the other side in Settings.",
         "To turn on a phone: drag your finger on the other half of the screen, or tap the ⟲ ⟳ buttons.",
+        "Turn your phone sideways for a bigger view. (Switch on auto-rotate on your phone.)",
         "On a computer: the arrow keys or W A S D. You can also click a spot on the floor and the child walks there.",
         "On a computer, Alt+1 to Alt+6 open the shop, album, my progress, language, sound and Settings."
       ]
@@ -519,5 +520,13 @@
   "supportProjects": "🧰 See all my projects",
   "supportQuestionsNote": "Support is for the work of building these tools. The organisations who allowed us to use their questions are not part of it.",
   "supportQrAlt": "QR code to pay Hamsa Jaisal K P by UPI. Scan it with any UPI app.",
-  "supportQrNote": "Scan with any UPI app (PhonePe, Google Pay, Paytm…)."
+  "supportQrNote": "Scan with any UPI app (PhonePe, Google Pay, Paytm…).",
+  "handTitle": "✋ Which hand walks?",
+  "handText": "On a phone you walk with the round joystick. On which side do you want it?",
+  "handLeft": "👈 Left hand",
+  "handRight": "Right hand 👉",
+  "handLater": "You can change this any time in Settings.",
+  "rotateTip": "📱↔️ Tip: turn your phone sideways for a bigger view, and play with both thumbs. (Switch on auto-rotate on your phone.)",
+  "fullScreen": "⛶ Full screen",
+  "fullScreenRow": "Bigger, sideways screen"
 }
